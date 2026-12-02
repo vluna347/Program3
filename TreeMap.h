@@ -8,9 +8,11 @@
 //       see the assignment handout for its definition).
 // State which one you implemented in the comment below.
 //
-// Name:
-// SDSU ID:
-// Variant implemented (standard RB or LLRB):
+// Name: Valerie Luna
+// SDSU ID: 133407882
+// Variant implemented (standard RB or LLRB): LLRB
+
+//(Self note- Finish code, then work on part C, then part D, other files and code defense)
 //
 // RULES
 //  - Do NOT change anything in the public section. The grader compiles
@@ -96,6 +98,26 @@ private:
     std::size_t size_ = 0;
 
     // Add your own private members below this line.
+
+    //Two consecutive reds on l side fix
+    Node* rotateRight(Node* h);
+
+    //split node, key pushed up
+    void flipColors(Node* h);
+
+    //Recursive insertion, maintains LLRB
+    Node* put(Node* h, const K& key, const V& value, bool& inserted);
+
+    void destroy(Node* node);
+
+    //Gets height of subtree
+    int height(Node* node) const;
+
+    //In order traversal w/ keys
+    void keys(Node* node, std::vector<K>& result) const;
+
+    //Gets largest key >/= to search key
+    Node* floorKey(Node* node, const K& key) const;
 };
 
 #include "TreeMap.tpp"
