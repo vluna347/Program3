@@ -64,23 +64,27 @@ bool TreeMap<K, V>::empty() const {
     return size_ == 0;
 }
 
+//Returns height of tree
 template <std::totally_ordered K, class V>
 int TreeMap<K, V>::height() const {
-    // TODO
-    return -1;
+    return height(root_);
 }
 
+//Returns largest key </= to key
 template <std::totally_ordered K, class V>
 std::optional<K> TreeMap<K, V>::floorKey(const K& key) const {
-    // TODO
-    (void)key;
-    return std::nullopt;
+    Node* result= floorkey(root_, key);
+    if(result == nullptr)
+        return std::nullopt;
+    return result->key;
 }
 
+//Keys returned in ascending order
 template <std::totally_ordered K, class V>
 std::vector<K> TreeMap<K, V>::keys() const {
-    // TODO
-    return {};
+    std::vector<K> result;
+    keys(root_, result);
+    return result;
 }
 
 template <std::totally_ordered K, class V>
