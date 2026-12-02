@@ -1,8 +1,10 @@
 // TreeMap.tpp -- implementation of TreeMap<K, V>. Included at the end of TreeMap.h.
 //
-// Name:
-// SDSU ID:
+// Name: Valerie Luna
+// SDSU ID: 133407882
 //
+//
+// (Self note- Finish code, then work on part C, then part D, other files and code defense)
 // Every function below is a stub that compiles but does nothing useful.
 // Replace each TODO with your implementation. Most of these are easiest to
 // write with recursive private helpers that you declare in TreeMap.h.
