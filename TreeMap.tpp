@@ -10,6 +10,17 @@
 // write with recursive private helpers that you declare in TreeMap.h.
 
 #include <stdexcept>
+#include <algorithm>
+
+isRed();
+rotateLeft();
+rotateRight();
+flipColors();
+put(Node*);
+destroy();
+height(Node*);
+keys(Node*);
+floorKey(Node*);
 
 //Frees all nodes
 template <std::totally_ordered K, class V>
@@ -73,7 +84,7 @@ int TreeMap<K, V>::height() const {
 //Returns largest key </= to key
 template <std::totally_ordered K, class V>
 std::optional<K> TreeMap<K, V>::floorKey(const K& key) const {
-    Node* result= floorkey(root_, key);
+Node* result= floorKey(root_, key);
     if(result == nullptr)
         return std::nullopt;
     return result->key;
