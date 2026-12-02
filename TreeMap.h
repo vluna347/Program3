@@ -98,6 +98,11 @@ private:
     std::size_t size_ = 0;
 
     // Add your own private members below this line.
+    //Checks if node exists & is red
+    bool isRed(Node* node) const;
+
+    //R-leaning red links become fixed
+    Node* rotateLeft(Node* h);
 
     //Two consecutive reds on l side fix
     Node* rotateRight(Node* h);
@@ -116,7 +121,7 @@ private:
     //In order traversal w/ keys
     void keys(Node* node, std::vector<K>& result) const;
 
-    //Gets largest key >/= to search key
+    //Gets largest key </= to search key
     Node* floorKey(Node* node, const K& key) const;
 };
 
