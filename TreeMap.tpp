@@ -11,30 +11,47 @@
 
 #include <stdexcept>
 
+//Frees all nodes
 template <std::totally_ordered K, class V>
 TreeMap<K, V>::~TreeMap() {
-    // TODO
+    destroy(root_);
 }
 
+//Insertes/replaces key-value pair
 template <std::totally_ordered K, class V>
 bool TreeMap<K, V>::put(const K& key, const V& value) {
-    // TODO
-    (void)key; (void)value;
-    return false;
+    bool inserted = false;
+
+    root_ = put(root_, key, value, inserted);
+
+    if(root_ != nullptr)
+        root_ ->color = Color::Black;
+    if(inserted)
+        ++size_;
+    return inserted;
 }
 
+//Returns the values associated w/ key
 template <std::totally_ordered K, class V>
 std::optional<V> TreeMap<K, V>::get(const K& key) const {
-    // TODO
-    (void)key;
+    Node* current = root_;
+    while(current != nullptr){
+        if(key < current ->key){
+            current = current->left;
+        }
+        else if(key > current->key){
+            current = current->right;
+        }else{
+            return current->value;
+        }
+    }
     return std::nullopt;
 }
 
+//Returns true if key exists
 template <std::totally_ordered K, class V>
 bool TreeMap<K, V>::contains(const K& key) const {
-    // TODO
-    (void)key;
-    return false;
+    return get(key).has_value();
 }
 
 template <std::totally_ordered K, class V>
