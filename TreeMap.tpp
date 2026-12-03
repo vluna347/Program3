@@ -20,7 +20,8 @@ bool TreeMap<K, V>::isRed(Node* node) const{
 
 //Right-leaning red link gets fixed
 template <std::totally_ordered K, class V>
-typename TreeMap<K, V>::rotateLeft(Node* h){
+typename TreeMap<K, V>::Node*
+TreeMap<K, V>::rotateLeft(Node* h){
     Node* x = h->right;
     h->right = x->left;
     x->left = h;
@@ -45,9 +46,9 @@ TreeMap<K, V>::rotateRight(Node* h){
 //Node split, key pushed upwards
 template <std::totally_ordered K, class V>
 void TreeMap<K, V>::flipColors(Node* h){
-h->color = Color::Red;
-h->left->color = Color::Black;
-h->right->color = Color::Black;
+    h->color = Color::Red;
+    h->left->color = Color::Black;
+    h->right->color = Color::Black;
 }
 
 //Recursive insertion helper
@@ -82,7 +83,7 @@ void TreeMap<K, V>::destroy(Node* node){
     if(node == nullptr)
     return;
     destroy(node->left);
-    detroy(node->right);
+    destroy(node->right);
     delete node;
 }
 
