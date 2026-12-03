@@ -1,67 +1,101 @@
 // HashMap.tpp -- implementation of HashMap<V>. Included at the end of HashMap.h.
 //
-// Name:
-// SDSU ID:
-//
+// Name: Valerie Luna
+// SDSU ID: 133407882
+//(Self note- Finish code, then work on part C, then part D, other files and code defense)
 // Every function below is a stub that compiles but does nothing useful.
 // Replace each TODO with your implementation.
 
 template <class V>
 HashMap<V>::HashMap() : HashMap(DEFAULT_BUCKETS) {}
 
+//Empty hash table created
 template <class V>
 HashMap<V>::HashMap(std::size_t initialBuckets) {
-    // TODO
-    (void)initialBuckets;
+    buckets_ = std::vector<Node*>(initialBuckets, nullptr);
+    size_ = 0;
 }
 
+//Frees the nodes in the bucket
 template <class V>
 HashMap<V>::~HashMap() {
-    // TODO
+    for(Node* head : buckets_){
+        while(head != nullptr){
+            Node* temp = head;
+            head = head->next;
+            delete temp;
+        }
+     }
 }
 
+//Key-value pair inserted/replaces existing value
 template <class V>
 bool HashMap<V>::put(const std::string& key, const V& value) {
-    // TODO
-    (void)key; (void)value;
-    return false;
+    std::size_t index = hashString(key) % buckets_.size();
+    Node* current = buckets_[index];
+    while(current != nullptr){
+        if(current->key == key){
+            current->value = value;
+            return false;
+        }
+        current = current->next;
+}
+//Load factor kept at 2.0 or <
+if((size_ + 1.0) / buckets_.size() > 2.0){
+    rehash(buckets_.size() * 2);
+}
+index = hashString(key) % buckets_.size();
+Node* newNode = new Node{Key, value, buckets_[index]};
+buckets_[index] = newNode;
+++size_;
+return true;
 }
 
+//Returns associated key values
 template <class V>
 std::optional<V> HashMap<V>::get(const std::string& key) const {
-    // TODO
-    (void)key;
-    return std::nullopt;
+    std::size_t index = hashString(key) % buckets_.size();
+    Node* current = buckets_[index];
+    while(current != nullptr){
+        if(current->key == key)
+            return current->value;
+        current = current->next;
+    }
+return std::nullopt;
 }
 
+//Returns true if key exists
 template <class V>
 bool HashMap<V>::contains(const std::string& key) const {
-    // TODO
-    (void)key;
-    return false;
+    return get(key).has_value();
 }
 
+//Key-value pairs removed
 template <class V>
 bool HashMap<V>::remove(const std::string& key) {
-    // TODO
-    (void)key;
+    std::size_t index = hashString(key) % buckets_.size();
+Node* current = buckets_[index];
+Node* previous = nullptr;
+
+while(current != nullptr){
+    if(current->key == key){
+        if(previous == nullptr){
+            buckets_[index] = current->next;
+        }else{
+            previous->next = current->next;
+        }
+            delete current;
+            --size_;
+            return true;
+            }
+        previous = current;
+        current = current->next;
+    }
     return false;
 }
 
-template <class V>
-std::size_t HashMap<V>::size() const {
-    return size_;
-}
 
-template <class V>
-bool HashMap<V>::empty() const {
-    return size_ == 0;
-}
 
-template <class V>
-std::size_t HashMap<V>::bucketCount() const {
-    return buckets_.size();
-}
 
 template <class V>
 double HashMap<V>::loadFactor() const {
