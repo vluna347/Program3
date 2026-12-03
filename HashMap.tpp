@@ -94,31 +94,50 @@ while(current != nullptr){
     return false;
 }
 
-
-
-
+//Current load factor returned
 template <class V>
 double HashMap<V>::loadFactor() const {
-    // TODO
-    return 0.0;
+    return static_cast<double>(size_)/ buckets_.size();
 }
 
+//Finds longest linked-list chain
 template <class V>
 std::size_t HashMap<V>::longestChain() const {
-    // TODO
-    return 0;
+    std::size_t longest = 0;
+    for(Node* head : buckets_){
+        std::size_t length = 0;
+        Node* current = head;
+        while(current != nullptr){
+            ++length;
+            current = current->next;
+        }
+        if(length > longest)
+            longest = length;
+        }
+        return longest;
 }
 
 template <class V>
 std::size_t HashMap<V>::hashString(const std::string& s) {
-    // TODO: design your own hash function. Do not call std::hash.
-    // Justify your choice in your report.
-    (void)s;
-    return 0;
+    std::size_t hash = 0;
+for(char c : s){
+    hash = hash * 31 + static_cast<unsigned char>(c);
+    }
+    return hash; 
 }
 
 template <class V>
 void HashMap<V>::rehash(std::size_t newBucketCount) {
-    // TODO
-    (void)newBucketCount;
+    std::vector<Node*> newBuckets(
+        newBucketCount, nullptr);
+    for(Node* head : buckets_){
+        while(head != nulllptr){
+            Node* next = head->next;
+            std::size_t index = hashString(head->key) % newBucketCount;
+            head->next = newBuckets[index];
+            newBuckets[index] = head;
+            head = next;
+            }
+        }
+    buckets_ = std::move(newBuckets);
 }
