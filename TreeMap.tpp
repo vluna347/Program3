@@ -12,15 +12,116 @@
 #include <stdexcept>
 #include <algorithm>
 
-isRed();
-rotateLeft();
-rotateRight();
-flipColors();
-put(Node*);
-destroy();
-height(Node*);
-keys(Node*);
-floorKey(Node*);
+//Returns true if node exists & is red
+template <std::totally_ordered K, class V>
+bool TreeMap<K, V>::isRed(Node* node) const{
+    return node != nullptr && node->color == Color::Red;
+}
+
+//Right-leaning red link gets fixed
+template <std::totally_ordered K, class V>
+typename TreeMap<K, V>::rotateLeft(Node* h){
+    Node* x = h->right;
+    h->right = x->left;
+    x->left = h;
+    x->color = h->color;
+    h->color = Color::Red;
+
+    return x;
+}
+
+//Two consecutive reds on left fixed
+template <std::totally_ordered K, class V>
+typename TreeMap<K, V>::Node*
+TreeMap<K, V>::rotateRight(Node* h){
+    Node* x = h->left;
+    h->left = x->right;
+    x->right = h;
+    x->color = h->color;
+    h->color = Color::Red;
+    return x;
+}
+
+//Node split, key pushed upwards
+template <std::totally_ordered K, class V>
+void TreeMap<K, V>::flipColors(Node* h){
+h->color = Color::Red;
+h->left->color = Color::Black;
+h->right->color = Color::Black;
+}
+
+//Recursive insertion helper
+template <std::totally_ordered K, class V>
+typename TreeMap<K, V>::Node*
+TreeMap<K, V>::put(Node* h, const K& key, const V& value, bool& inserted){
+if(h == nullptr){
+    inserted = true;
+    return new Node{
+    key, value, Color::Red, nullptr, nullptr};
+}
+if(key < h->key){
+    h->left = put(h->left, key, value, inserted);
+}else if(key > h->key){
+    h->right = put(h->right, key, value, inserted);
+}else{
+    h->value = value;
+    inserted = false;
+}
+if(isRed(h->right) && !isRed(h->left))
+    h = rotateLeft(h);
+if(isRed(h->left) && isRed(h->left->left))
+    h = rotateRight(h);
+if(isRed(h->left) && isRed(h->right))
+    flipColors(h);
+return h;
+}
+
+//Deletes node in subtree
+template <std::totally_ordered K, class V>
+void TreeMap<K, V>::destroy(Node* node){
+    if(node == nullptr)
+    return;
+    destroy(node->left);
+    detroy(node->right);
+    delete node;
+}
+
+//Helps heights
+template <std::totally_ordered K, class V>
+int TreeMap<K, V>::height(Node* node) const{
+    if(node == nullptr)
+        return -1;
+    return 1 + std::max(height(node->left), height(node->right));
+}
+
+//In-order traversal helper
+template <std::totally_ordered K, class V>
+void TreeMap<K, V>::keys(Node* node, std::vector<K>& result) const{
+if(node == nullptr)
+    return;
+keys(node->left, result);
+result.push_back(node->key);
+keys(node->right, result);
+}
+
+//Floor key helper
+template <std::totally_ordered K, class V>
+typename TreeMap<K, V>::Node*
+TreeMap<K, V>::floorKey(Node* node, const K& key) const{
+    if(node == nullptr)
+        return nullptr;
+    if(key == node->key)
+        return node;
+    if(key < node->key)
+        return floorKey(node->left, key);
+    Node* candidate = floorKey(node->right, key);
+
+    if(candidate != nullptr)
+        return candidate;
+
+    return node;
+}
+
 
 //Frees all nodes
 template <std::totally_ordered K, class V>
