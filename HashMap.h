@@ -6,9 +6,9 @@
 // std::unordered_map, std::map, or std::hash anywhere in this file or in
 // HashMap.tpp.
 //
-// Name:
-// SDSU ID:
-//
+// Name: Valerie Luna
+// SDSU ID: 133407882
+//(Self note- Finish code, then work on part C, then part D, other files and code defense)
 // RULES
 //  - Do NOT change anything in the public section. The grader compiles
 //    against this exact public interface.
