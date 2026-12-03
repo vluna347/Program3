@@ -45,7 +45,7 @@ if((size_ + 1.0) / buckets_.size() > 2.0){
     rehash(buckets_.size() * 2);
 }
 index = hashString(key) % buckets_.size();
-Node* newNode = new Node{Key, value, buckets_[index]};
+Node* newNode = new Node{key, value, buckets_[index]};
 buckets_[index] = newNode;
 ++size_;
 return true;
@@ -94,6 +94,21 @@ while(current != nullptr){
     return false;
 }
 
+template <class V>
+std::size_t HashMap<V>::size() const{
+    return size_;
+}
+
+template <class V>
+bool Hashmap<V>::empty() const{
+    return size_ == 0;
+}
+
+template <class V>
+std::size_t HashMap<V>::bucketCount() const{
+    return buckets_.size();
+}
+
 //Current load factor returned
 template <class V>
 double HashMap<V>::loadFactor() const {
@@ -131,7 +146,7 @@ void HashMap<V>::rehash(std::size_t newBucketCount) {
     std::vector<Node*> newBuckets(
         newBucketCount, nullptr);
     for(Node* head : buckets_){
-        while(head != nulllptr){
+        while(head != nullptr){
             Node* next = head->next;
             std::size_t index = hashString(head->key) % newBucketCount;
             head->next = newBuckets[index];
